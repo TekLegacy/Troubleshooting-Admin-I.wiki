@@ -54,6 +54,9 @@
 
 * **Changements effectués :**
   * Correction du fichier `/etc/dhcp/dhcpd.conf` sur le serveur DHCP pour mettre la bonne adresse IP du serveur DNS (`192.168.0.2`).
+<img width="815" height="570" alt="dhcp-con-avant" src="https://github.com/user-attachments/assets/c17e90da-07fd-4e3e-9a19-f7cb88056893" />
+
+
   * Redémarrage du service DHCP.
 * **Validation de la résolution :**
   * **Commandes de renouvellement côté client :**
