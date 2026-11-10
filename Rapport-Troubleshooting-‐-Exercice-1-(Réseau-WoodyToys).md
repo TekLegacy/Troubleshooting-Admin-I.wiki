@@ -57,3 +57,5 @@
   * Redémarrage du service DHCP.
 * **Validation de la résolution :**
   * **Commandes de renouvellement côté client :**
+
+<img width="805" height="572" alt="dhcp-con-apres-client" src="https://github.com/user-attachments/assets/7c5067ff-9173-476f-9174-b09db844acd2" />
