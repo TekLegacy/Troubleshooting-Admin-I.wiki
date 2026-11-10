@@ -41,3 +41,11 @@
 <img width="1917" height="901" alt="traceRoute" src="https://github.com/user-attachments/assets/654e6b97-d3aa-439c-9af2-54e6eb35a3be" />
 
   * **Déduction :** Le premier saut vers la première passerelle (`192.168.0.254`) répond bien mais le deuxième nous indique qu’il y a une erreur de `!H` (Host unreachable).
+
+## 3. Identification et description du problème
+
+### Synthèse et Hypothèse
+
+* **Indice 1 :** Le client obtient une adresse IP valide (`192.168.0.10`) et un bon masque (`/24`), et il peut communiquer avec les autres machines sur le réseau local.
+* **Indice 2 :** Le `traceroute` nous montre que la passerelle par défaut fournie par le DHCP (`192.168.0.254`) route vers un autre sous-réseau (`192.168.40.142`), ce qui bloque les paquets.
+* **Hypothèse :** Le consultant a configuré une mauvaise adresse IP pour la passerelle par défaut sur le serveur DHCP.
