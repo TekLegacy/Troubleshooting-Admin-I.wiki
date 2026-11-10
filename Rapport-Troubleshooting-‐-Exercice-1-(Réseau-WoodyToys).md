@@ -47,5 +47,5 @@
 ### Synthèse et Hypothèse
 
 * **Indice 1 :** Le client obtient une adresse IP valide (`192.168.0.10`) et un bon masque (`/24`), et il peut communiquer avec les autres machines sur le réseau local.
-* **Indice 2 :** Le `traceroute` nous montre que la passerelle par défaut fournie par le DHCP (`192.168.0.254`) route vers un autre sous-réseau (`192.168.40.142`), ce qui bloque les paquets.
-* **Hypothèse :** Le consultant a configuré une mauvaise adresse IP pour la passerelle par défaut sur le serveur DHCP.
+* **Indice 2 :** Le client récupère `192.168.0.1` comme serveur DNS, ce qui correspond à une erreur de configuration DHCP.
+* **Hypothèse :** Le consultant a configuré une mauvaise adresse IP pour le serveur DNS dans la configuration du DHCP.
