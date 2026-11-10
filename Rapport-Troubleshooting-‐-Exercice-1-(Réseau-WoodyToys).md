@@ -66,6 +66,6 @@
 
 * **Preuve de bon fonctionnement :**
   * Le fichier `/etc/resolv.conf` du client indique désormais correctement `nameserver 192.168.0.2`.
-    * Les requêtes DNS `(ping google.com)` et l'accès à Internet fonctionnent à nouveau parfaitement.
+  * Les requêtes DNS `(ping google.com)` et l'accès à Internet fonctionnent à nouveau parfaitement.
 
 <img width="816" height="567" alt="Capture d&#39;écran 2026-11-10 231906" src="https://github.com/user-attachments/assets/dc9b1e07-64b6-4b10-95cc-ce61466fa996" />
