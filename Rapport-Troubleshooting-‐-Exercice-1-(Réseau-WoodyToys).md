@@ -1,6 +1,6 @@
 #  Rapport de Troubleshooting - Exercice 1 (Réseau WoodyToys)
 
-* **Auteur :** Hatim
+* **Auteur :** Jebbour Hatim
 * **Date :** 10/11/2026
 * **Usage de l'IA :** L'IA a été utilisée uniquement pour l'aider à la formulation de certaines phrases et pour la correction des fautes d'orthographes.
 
