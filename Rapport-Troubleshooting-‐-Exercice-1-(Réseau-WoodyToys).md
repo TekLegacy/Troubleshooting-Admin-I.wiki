@@ -2,6 +2,7 @@
 
 * **Auteur :** Hatim
 * **Date :** 10/11/2026
+* **Usage de l'IA :** L'IA a été utilisée uniquement pour l'aider à la formulation de certaines phrases et pour la correction des fautes d'orthographes.
 
 ## 1. Bug Report
 
