@@ -33,7 +33,7 @@
   * **Output obtenu :** 
 <img width="1917" height="892" alt="dns" src="https://github.com/user-attachments/assets/f40d2681-65bc-4dc7-b746-c8600c8a6c35" />
 
-  * **Déduction :** Le serveur DHCP a attribué la mauvaise IP, `192.168.0.1`qui lui c'est l'IP du serveur DHCP au lieu de mettre l'IP du serveur DNS `192.168.0.2`.
+  * **Déduction :** Le serveur DHCP a attribué la mauvaise adresse IP, `192.168.0.1`qui lui c'est l'IP du serveur DHCP au lieu de mettre l'IP du serveur DNS `192.168.0.2`.
 
 * **Outil 4 :** `traceroute`
   * **Output attendu :** Affichage d’un chemin de paquets en direction de l'extérieur avec les adresses IP des passerelles qu'il traverse.
