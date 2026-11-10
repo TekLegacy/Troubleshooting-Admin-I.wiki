@@ -49,3 +49,11 @@
 * **Indice 1 :** Le client obtient une adresse IP valide (`192.168.0.10`) et un bon masque (`/24`), et il peut communiquer avec les autres machines sur le réseau local.
 * **Indice 2 :** Le client récupère `192.168.0.1` comme serveur DNS, ce qui correspond à une erreur de configuration DHCP.
 * **Hypothèse :** Le consultant a configuré une mauvaise adresse IP pour le serveur DNS dans la configuration du DHCP.
+
+## 4. Proposition de solution
+
+* **Changements effectués :**
+  * Correction du fichier `/etc/dhcp/dhcpd.conf` sur le serveur DHCP pour mettre la bonne adresse IP du serveur DNS (`192.168.0.2`).
+  * Redémarrage du service DHCP.
+* **Validation de la résolution :**
+  * **Commandes de renouvellement côté client :**
