@@ -21,7 +21,7 @@
   * **Output attendu :** Affichage d’une adresse IP valide.
   * **Output obtenu :** (voir image)
   * **Déduction :** Le client a bien dialogué correctement avec le serveur DHCP et il se voit attribuer une adresse IP correcte (`192.168.0.10`).
-<img width="1916" height="901" alt="ip" src="https://github.com/user-attachments/assets/cb611601-e2aa-4ea9-a6dc-960b2e13bfbe" />
+<img width="811" height="570" alt="ip" src="https://github.com/user-attachments/assets/7e532025-56a8-45b2-8fd6-8febf5f90d0e" />
 
 
 ***
@@ -31,7 +31,7 @@
   * **Output attendu :** Affichage d’une adresse IP de la passerelle du réseau.
   * **Output obtenu :** (voir image)
   * **Déduction :** Le serveur DHCP a bien transmis l'adresse `192.168.0.254` comme passerelle par défaut au client.
-<img width="1917" height="902" alt="IpRoute" src="https://github.com/user-attachments/assets/05c553b0-c8b1-481c-b3fa-163bfa5016af" />
+<img width="814" height="575" alt="IpRoute" src="https://github.com/user-attachments/assets/fc925abd-2a45-4176-8521-f89c221eca3a" />
 
   
 
@@ -43,7 +43,8 @@
   * **Output attendu :** Affichage d’une adresse IP du serveur DNS.
   * **Output obtenu :** (voir image)
   * **Déduction :** Le serveur DHCP a attribué la mauvaise adresse IP, `192.168.0.1`qui lui c'est l'IP du serveur DHCP au lieu de mettre l'IP du serveur DNS `192.168.0.2`.
-<img width="1917" height="892" alt="dns" src="https://github.com/user-attachments/assets/f40d2681-65bc-4dc7-b746-c8600c8a6c35" />
+<img width="838" height="583" alt="dns" src="https://github.com/user-attachments/assets/60f65779-3e3c-4e01-975e-946463abf1bb" />
+
 
  
 ***
@@ -53,7 +54,8 @@
   * **Output attendu :** Affichage d’un chemin de paquets en direction de l'extérieur avec les adresses IP des passerelles qu'il traverse.
   * **Output obtenu :** (voir image)
   * **Déduction :** Le premier saut vers la première passerelle (`192.168.0.254`) répond bien mais le deuxième nous indique qu’il y a une erreur de `!H` (Host unreachable).
-<img width="1917" height="901" alt="traceRoute" src="https://github.com/user-attachments/assets/654e6b97-d3aa-439c-9af2-54e6eb35a3be" />
+<img width="831" height="571" alt="traceRoute" src="https://github.com/user-attachments/assets/a1b6e1e4-62de-48dd-ba59-b41d130665a4" />
+
 
 
 ***
