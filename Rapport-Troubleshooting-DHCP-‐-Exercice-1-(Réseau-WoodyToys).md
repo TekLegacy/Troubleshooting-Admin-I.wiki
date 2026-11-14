@@ -1,4 +1,4 @@
-#  Rapport de Troubleshooting - Exercice 1 (Réseau WoodyToys)
+#  Rapport de Troubleshooting DHCP - Exercice 1 (Réseau WoodyToys)
 
 * **Auteur :** Jebbour Hatim
 * **Date :** 10/11/2026
