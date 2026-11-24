@@ -160,6 +160,7 @@ Server:		192.168.0.3
 Address:	192.168.0.3#53
 
 Name:	www.woodytoys.lab
-Address: 192.168.0.4```
+Address: 192.168.0.4
+```
 - **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab` comme du côté client 
 
