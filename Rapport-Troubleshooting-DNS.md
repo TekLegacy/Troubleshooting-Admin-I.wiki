@@ -95,7 +95,7 @@ ping: woodytoys.lab: Name or service not known
   - `nslookup woodytoys.lab 192.168.0.3`
   
 
-### Étape 1 : nslookup woodytoys.lab dans direction
+### Étape 1 : nslookup woodytoys.lab à partir du pc direction
 - **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge le résolveur par défaut de l'entreprise.
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
 
@@ -111,7 +111,7 @@ Address:	192.168.0.2#53
 
 
 
-### Étape 2 :  nslookup `www.woodytoys.lab` dans direction
+### Étape 2 :  nslookup `www.woodytoys.lab` à partir du pc direction
 - **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge à nouveaux le résolveur avec un sous-domaine cette fois-ci  
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
@@ -124,7 +124,7 @@ Address: 192.168.0.2#53
 ```
 - **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas.
 
-### Étape 3 : nslookup woodytoys.lab 192.168.0.3 dans direction
+### Étape 3 : nslookup woodytoys.lab 192.168.0.3 à partir du pc direction
 - **Machine et paramètres :**   On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu du résolveur
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
@@ -137,7 +137,7 @@ Address: 192.168.0.3#53
 ```
 - **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
 
-###  Étape 4 : nslookup `www.woodytoys.lab`192.168.0.3 sur direction
+###  Étape 4 : nslookup `www.woodytoys.lab`192.168.0.3 à partir du pc direction
 - **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu passé par le résolveur
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
 - **Output obtenu :**
@@ -150,7 +150,7 @@ Address: 192.168.0.4
 ```
 - **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab`
 
-### Étape 5 : nslookup `www.woodytoys.lab`192.168.0.3 sur résolveur
+### Étape 5 : nslookup `www.woodytoys.lab`192.168.0.3 à partir du résolveur
 - **Machine et paramètres :** On est sur le résolveur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu de passé résolveur
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
 - **Output obtenu :**
@@ -162,9 +162,9 @@ Address:	192.168.0.3#53
 Name:	www.woodytoys.lab
 Address: 192.168.0.4
 ```
-- **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab` comme du côté client 
+- **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab` comme le cas du pc directeur 
 
-### Étape 6 : nslookup woodytoys.lab 192.168.0.3 dans résolveur
+### Étape 6 : nslookup woodytoys.lab 192.168.0.3 à partir du résolveur
 - **Machine et paramètres :**   On est sur le résolveur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu de passé par le résolveur
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
@@ -175,4 +175,4 @@ Server: 192.168.0.3
 Address: 192.168.0.3#53
 *** Can't find woodytoys.lab: No answer
 ```
-- **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
+- **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab` comme le cas du pc directeur
