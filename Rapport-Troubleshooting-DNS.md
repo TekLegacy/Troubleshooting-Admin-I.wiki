@@ -198,3 +198,26 @@ Address: 192.168.0.3#53
 * **Indice 2 :** Le serveur `soa` nous revoie et résout bien`www.woodytoys.lab` mais pas pour `woodytoys.lab`
 * **Indice 3 :** Le resolver communique bien avec le soa mais il renvoie `No such name` pour tout
 * **Hypothèse :** Donc le problème vient probablement au niveau de la configuration de zone DNS.
+
+### Vérification du fichier `/etc/bind/named.conf` dans le résolveur
+```bash
+options {
+        directory "/var/cache/bind";
+        allow-recursion {
+                        192.168.0.0/24;
+                        127.0.0.1/32;
+        };
+        // Configure the IPs to listen on here.
+        listen-on { any; };
+        listen-on-v6 { none; };
+        pid-file "/var/run/named/named.pid";
+        allow-transfer { none; };
+        dnssec-validation no;
+};
+
+zone "." IN {
+    type hint;
+    file "/usr/share/dns/root.hints";
+};
+```
+Et donc il manquait juste la zone ´woodytoys.lab´  pour que ça fonctionne.
