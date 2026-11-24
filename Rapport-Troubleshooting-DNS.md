@@ -138,7 +138,7 @@ Address: 192.168.0.3#53
 - **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
 
 ###  Étape 4 : nslookup `www.woodytoys.lab`192.168.0.3 sur direction
-- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu du résolveu
+- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu passé par le résolveur
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
 - **Output obtenu :**
 ```bash
@@ -150,4 +150,16 @@ Address: 192.168.0.4
 ```
 - **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab`
 
+### Étape 5 : nslookup `www.woodytoys.lab`192.168.0.3 sur résolveur
+- **Machine et paramètres :** On est sur le résolveur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu de passé résolveur
+- **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
+- **Output obtenu :**
+```bash
+root@resolver:/# nslookup www.woodytoys.lab 192.168.0.3
+Server:		192.168.0.3
+Address:	192.168.0.3#53
+
+Name:	www.woodytoys.lab
+Address: 192.168.0.4```
+- **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab` comme du côté client 
 
