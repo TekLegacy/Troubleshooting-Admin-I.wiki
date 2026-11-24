@@ -2,7 +2,7 @@
 
 - **Auteur(s) :** Jebbour Hatim
 - **Date :** 22/11/2026 --> 24/11/2026
-- **Usage des IAGs :** /
+- **Usage des IA :** /
 
 
 ## 1. Bug Report
