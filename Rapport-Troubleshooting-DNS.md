@@ -1,6 +1,6 @@
 # Troubleshooting DNS — Situation 3
 
-- **Auteur(s) :** Jebbour Hatim
+- **Auteur :** Jebbour Hatim
 - **Date :** 22/11/2026 --> 24/11/2026
 - **Usage de l'IA :** /
 
@@ -8,24 +8,24 @@
 ## 1. Bug Report
 
 ### Description du système : 
-On a une infrastructure réseau GNS3 `woodytoys.lab` sur le réseaux **192.168.0.0/24** 
+On a une infrastructure réseau GNS3 `woodytoys.lab` sur le réseau **192.168.0.0/24** 
    
 _**Qui contient:**_ 
-- Des ordinateur sous Linux (`direction` et `atelier`), 
+- Des ordinateurs sous Linux (`direction` et `atelier`), 
 - Une passerelle vers `192.168.0.254` 
 - Un serveur DHCP (`192.168.0.1`) 
-- Un resolver (`192.168.0.2`) 
+- Un résolveur (`192.168.0.2`) 
 - un serveur soa (`192.168.0.3`) 
-- Un serveurs applicatifs `www` (`192.168.0.4`) 
-- Un serveurs applicatifs `mail` (`192.168.0.5`)
+- Un serveurs applicatif `www` (`192.168.0.4`) 
+- Un serveurs applicatif `mail` (`192.168.0.5`)
 
 ### Circonstances du bug :
  
-Lorsqu'un utilisateur utilisait le poste `direction` ou `atelier` sur le réseau local et qu'il voulait atteindre les ressources de l'entreprise ça ne fonctionnée pas comme par exemple `les mails` ou `le site web`
+Lorsqu'un utilisateur utilisait le poste `direction` ou `atelier` sur le réseau local et qu'il voulait atteindre les ressources de l'entreprise ça ne fonctionnait pas comme par exemple `les mails` ou `le site web`
 
 ### Bug observé:
   - **Résultat attendu :** Le client doit avoir l'accès aux ressources de l'entreprise
-  - **Résultat obtenu :** Le client peut naviguer partout a travers sur internet mais quand il veut accédé aux ressources de l'entreprise, là il y a un problème de DNS qui apparait sur le navigateur internet  
+  - **Résultat obtenu :** Le client peut naviguer partout a travers sur Internet mais quand il veut accéder aux ressources de l'entreprise, là il y a un problème de DNS qui apparaît sur le navigateur internet  
 
 
  ## 2. Analyse côté client des problèmes
@@ -80,11 +80,11 @@ ping: woodytoys.lab: Name or service not known
 ```
 
 - **Output obtenu :** Name or service not known
-- **Déduction :** Internet fonctionne corretement et le résolveur sait résoudre des noms externes de son reseaux types `google.com` mais au niveau résolution des noms locals comme `woodytoys.lab`, il échoue
+- **Déduction :** Internet fonctionne correctement et le résolveur sait résoudre des noms externes de son réseau types `google.com` mais au niveau résolution des noms locals comme `woodytoys.lab`, il échoue
 
 ### 2.0: Nslookup
 
-- Au niveau du pc  de la direction : 
+- Au niveau du pc de la direction : 
   - `nslookup woodytoys.lab` 
   - `nslookup www.woodytoys.lab` 
   - `nslookup woodytoys.lab 192.168.0.3`
@@ -96,7 +96,7 @@ ping: woodytoys.lab: Name or service not known
   
 
 ### Étape 1 : nslookup woodytoys.lab à partir du pc direction
-- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge le résolveur par défaut de l'entreprise.
+- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroger le résolveur par défaut de l'entreprise.
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
 
 - **Output obtenu :**
@@ -194,9 +194,9 @@ Address: 192.168.0.3#53
 
 ## 3. Identification et description du problème
 ### Synthèse et Hypothèse
-* **Indice 1 :** Le ping via une adresse IP ou bien un nom domaine à l’extérieur du réseau fonctionne parfaitement donc le vient probablement au niveau de la configuration de zone DNS.
-* **Indice 2 :** Le serveur `soa` nous revoie et résout bien`www.woodytoys.lab` mais pas pour `woodytoys.lab`
-* **Indice 3 :** Le resolver communique bien avec le soa mais il renvoie `No such name` pour tout
+* **Indice 1 :** Le ping via une adresse IP ou bien un nom domaine à l’extérieur du réseau fonctionne parfaitement donc le problème vient probablement au niveau de la configuration de zone DNS.
+* **Indice 2 :** Le serveur `soa` nous renvoie et résout bien`www.woodytoys.lab` mais pas pour `woodytoys.lab`
+* **Indice 3 :** Le résolveur communique bien avec le soa mais il renvoie `No such name` pour tout
 * **Hypothèse :** Donc le problème vient probablement au niveau de la configuration de zone DNS.
 
 ### Vérification du fichier `/etc/bind/named.conf` dans le résolveur
