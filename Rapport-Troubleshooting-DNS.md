@@ -107,6 +107,10 @@ Address:	192.168.0.2#53
 
 ** server can't find woodytoys.lab: NXDOMAIN
 ```
+- **Wireshark : (uniquement la trame n°1 et 2)**
+
+<img width="1532" height="192" alt="Capture d&#39;écran 2026-11-24 154706 - Copie" src="https://github.com/user-attachments/assets/7983a931-4465-4e2e-bb71-dd5aa62a8763" />
+
 - **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `woodytoys.lab` n'existe pas.
 
 
@@ -122,6 +126,10 @@ Server: 192.168.0.2
 Address: 192.168.0.2#53
 ** server can't find www.woodytoys.lab: NXDOMAIN
 ```
+- **Wireshark : (uniquement la trame n°5 et 6)**
+
+<img width="1532" height="192" alt="Capture d&#39;écran 2026-11-24 154706 - Copie" src="https://github.com/user-attachments/assets/7983a931-4465-4e2e-bb71-dd5aa62a8763" />
+
 - **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas.
 
 ### Étape 3 : nslookup woodytoys.lab 192.168.0.3 à partir du pc direction
@@ -148,6 +156,10 @@ Address:	192.168.0.3#53
 Name:	www.woodytoys.lab
 Address: 192.168.0.4
 ```
+- **Wireshark : (uniquement la trame n°10,11,12 et 13)**
+
+<img width="1532" height="192" alt="Capture d&#39;écran 2026-11-24 154706 - Copie" src="https://github.com/user-attachments/assets/7983a931-4465-4e2e-bb71-dd5aa62a8763" />
+
 - **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab`
 
 ### Étape 5 : nslookup `www.woodytoys.lab`192.168.0.3 à partir du résolveur
