@@ -52,7 +52,7 @@ rtt min/avg/max/mdev = 8.714/9.865/11.015/0.728 ms
 
 
 ### 1.1: Ping vers google.com: 
-- Output attendu : Résolution de nom réussie (`google.com`)
+- **Output attendu :** Résolution de nom réussie (`google.com`)
 
 ```bash
 root@direction:/# ping google.com
@@ -81,3 +81,31 @@ ping: woodytoys.lab: Name or service not known
 
 - **Output obtenu :** Name or service not known
 - **Déduction :** Internet fonctionne corretement et le résolveur sait résoudre des noms externes de son reseaux types `google.com` mais au niveau résolution des noms locals comme `woodytoys.lab`, il échoue
+
+### 2.0: Nslookup
+
+- Au niveau du pc  de la direction : 
+  - `nslookup woodytoys.lab` 
+  - `nslookup www.woodytoys.lab` 
+  - `nslookup woodytoys.lab 192.168.0.3`
+  - `nslookup www.woodytoys.lab 192.168.0.3`
+
+- Sur le resolver : 
+  - `nslookup www.woodytoys.lab 192.168.0.3`
+  - `nslookup woodytoys.lab 192.168.0.3`
+  -  `nslookup google.com 127.0.0.1`
+  - `nslookup www.woodytoys.lab 127.0.0.1`.
+
+### Étape 1 : nslookup woodytoys.lab dans direction
+- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge le résolveur par défaut de l'entreprise.
+- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
+
+- **Output obtenu :**
+```bash
+root@direction:/# nslookup woodytoys.lab
+Server:		192.168.0.2
+Address:	192.168.0.2#53
+
+** server can't find woodytoys.lab: NXDOMAIN
+```
+- **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `woodytoys.lab` n'existe pas .
