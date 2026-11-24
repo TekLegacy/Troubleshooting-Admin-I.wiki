@@ -4,7 +4,6 @@
 - **Date :** 22/11/2026 --> 24/11/2026
 - **Usage des IAGs :** /
 
----
 
 ## 1. Bug Report
 
@@ -26,4 +25,59 @@ Lorsqu'un utilisateur utilisait le poste `direction` ou `atelier` sur le réseau
 
 ### Bug observé:
   - **Résultat attendu :** Le client doit avoir l'accès aux ressources de l'entreprise
-  - **Résultat obtenu :** Le client peut naviguer partout a travers sur internet mais quand il veut accédé aux ressources de l'entreprise, là il y a un problème de DNS qui apparait sur le navigateur internet    
+  - **Résultat obtenu :** Le client peut naviguer partout a travers sur internet mais quand il veut accédé aux ressources de l'entreprise, là il y a un problème de DNS qui apparait sur le navigateur internet  
+
+
+ ## 2. Analyse côté client des problèmes
+
+### 1.0: Ping vers 8.8.8.8:
+- **Output attendu :** Réponses ICMP (`0% packet loss`)
+
+```bash
+root@direction:/# ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=127 time=8.71 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=127 time=9.91 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=127 time=11.0 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=127 time=9.89 ms
+64 bytes from 8.8.8.8: icmp_seq=5 ttl=127 time=9.80 ms
+^C
+--- 8.8.8.8 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 8.714/9.865/11.015/0.728 ms
+```
+
+- **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4007ms 
+- **Déduction :** La connectivité réseau vers Internet fonctionne bien
+
+
+### 1.1: Ping vers google.com: 
+- Output attendu : Résolution de nom réussie (`google.com`)
+
+```bash
+root@direction:/# ping google.com
+PING google.com (192.178.24.110) 56(84) bytes of data.
+64 bytes from 192.178.24.110: icmp_seq=1 ttl=127 time=7.88 ms
+64 bytes from 192.178.24.110: icmp_seq=2 ttl=127 time=14.2 ms
+64 bytes from 192.178.24.110: icmp_seq=3 ttl=127 time=11.1 ms
+64 bytes from 192.178.24.110: icmp_seq=4 ttl=127 time=10.3 ms
+64 bytes from 192.178.24.110: icmp_seq=5 ttl=127 time=8.58 ms
+^C
+--- google.com ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4005ms
+rtt min/avg/max/mdev = 7.878/10.420/14.198/2.220 ms
+```
+
+- **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4005ms
+- **Déduction :** Le résolveur sait résoudre des noms externes (`google.com`)
+
+### 1.3: Ping vers woodytoys.lab:
+- **Output attendu :** Résolution de nom réussie pour `woodytoys.lab`
+
+```bash
+root@direction:/# ping woodytoys.lab
+ping: woodytoys.lab: Name or service not known
+```
+
+- **Output obtenu :** Name or service not known
+- **Déduction :** Internet fonctionne corretement et le résolveur sait résoudre des noms externes de son reseaux types `google.com` mais au niveau résolution des noms locals comme `woodytoys.lab`, il échoue
