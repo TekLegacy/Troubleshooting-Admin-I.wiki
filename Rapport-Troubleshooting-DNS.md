@@ -255,3 +255,20 @@ zone "woodytoys.lab" IN {
 	forward only;  
 };
 ```
+## 5. Preuve de bon fonctionnement
+```bash
+root@direction:/# ping www.woodytoys.lab
+PING www.woodytoys.lab (192.168.0.4) 56(84) bytes of data.
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=1 ttl=64 time=0.733 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=2 ttl=64 time=0.544 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=3 ttl=64 time=0.192 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=4 ttl=64 time=0.255 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=5 ttl=64 time=0.317 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=6 ttl=64 time=0.713 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=7 ttl=64 time=0.494 ms
+^C
+--- www.woodytoys.lab ping statistics ---
+7 packets transmitted, 7 received, 0% packet loss, time 6150ms
+rtt min/avg/max/mdev = 0.192/0.464/0.733/0.200 ms
+
+```
