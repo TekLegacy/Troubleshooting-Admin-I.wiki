@@ -124,3 +124,16 @@ Address: 192.168.0.2#53
 ** server can't find www.woodytoys.lab: NXDOMAIN
 ```
 - **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas.
+
+### Étape 3 : nslookup woodytoys.lab 192.168.0.3 dans direction
+- **Machine et paramètres :**   On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu du résolveur
+
+- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
+- **Output obtenu :**
+```bash
+root@direction:/# nslookup woodytoys.lab 192.168.0.3
+Server: 192.168.0.3
+Address: 192.168.0.3#53
+*** Can't find woodytoys.lab: No answer
+```
+- **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
