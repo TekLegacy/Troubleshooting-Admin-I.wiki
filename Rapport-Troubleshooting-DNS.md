@@ -221,3 +221,37 @@ zone "." IN {
 };
 ```
 Et donc il manquait juste la zone ´woodytoys.lab´  pour que ça fonctionne.
+
+## 4. Proposition de solution
+
+### Changements effectués :
+ * Ajout de la zone ´woodytoys.lab´ dans le fichier `/etc/bind/named.conf` 
+ * Redémarrage du service named
+
+```bash
+options {
+        directory "/var/cache/bind";
+        allow-recursion {
+                        192.168.0.0/24;
+                        127.0.0.1/32;
+        };
+        // Configure the IPs to listen on here.
+        listen-on { any; };
+        listen-on-v6 { none; };
+        pid-file "/var/run/named/named.pid";
+        allow-transfer { none; };
+        dnssec-validation no;
+};
+
+zone "." IN {
+    type hint;
+    file "/usr/share/dns/root.hints";
+};
+
+zone "woodytoys.lab" IN {  
+    type forward;  
+    forwarders { 192.168.0.3; 
+};
+	forward only;  
+};
+```
