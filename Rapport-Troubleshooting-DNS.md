@@ -188,3 +188,13 @@ Address: 192.168.0.3#53
 *** Can't find woodytoys.lab: No answer
 ```
 - **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab` comme le cas du pc directeur
+
+
+
+
+## 3. Identification et description du problème
+### Synthèse et Hypothèse
+* **Indice 1 :** Le ping via une adresse IP ou bien un nom domaine à l’extérieur du réseau fonctionne parfaitement donc le vient probablement au niveau de la configuration de zone DNS.
+* **Indice 2 :** Le serveur `soa` nous revoie et résout bien`www.woodytoys.lab` mais pas pour `woodytoys.lab`
+* **Indice 3 :** Le resolver communique bien avec le soa mais il renvoie `No such name` pour tout
+* **Hypothèse :** Donc le problème vient probablement au niveau de la configuration de zone DNS.
