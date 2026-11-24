@@ -164,3 +164,15 @@ Address: 192.168.0.4
 ```
 - **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab` comme du côté client 
 
+### Étape 6 : nslookup woodytoys.lab 192.168.0.3 dans résolveur
+- **Machine et paramètres :**   On est sur le résolveur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu de passé par le résolveur
+
+- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
+- **Output obtenu :**
+```bash
+[root@direction:/#](https://github.com/TekLegacy/Troubleshooting-Admin-I/wiki/Rapport-Troubleshooting-DNS/root@resolver:/)  nslookup woodytoys.lab 192.168.0.3
+Server: 192.168.0.3
+Address: 192.168.0.3#53
+*** Can't find woodytoys.lab: No answer
+```
+- **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
