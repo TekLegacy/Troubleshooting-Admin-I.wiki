@@ -93,8 +93,7 @@ ping: woodytoys.lab: Name or service not known
 - Sur le resolver : 
   - `nslookup www.woodytoys.lab 192.168.0.3`
   - `nslookup woodytoys.lab 192.168.0.3`
-  -  `nslookup google.com 127.0.0.1`
-  - `nslookup www.woodytoys.lab 127.0.0.1`.
+  
 
 ### Étape 1 : nslookup woodytoys.lab dans direction
 - **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge le résolveur par défaut de l'entreprise.
