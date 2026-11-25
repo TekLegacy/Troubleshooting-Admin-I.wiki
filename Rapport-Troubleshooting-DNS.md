@@ -82,52 +82,16 @@ ping: www.woodytoys.lab: Name or service not known
 - **Output obtenu :** Name or service not known
 - **Déduction :** Internet fonctionne correctement et le résolveur sait résoudre des noms externes de son réseau types `google.com` mais au niveau résolution des noms locals comme `www.woodytoys.lab`, il échoue
 
-### 1.4: Ping vers mail.woodytoys.lab:
-- **Output attendu :** Résolution de nom réussie pour `woodytoys.lab`
-
-```bash
-root@direction:/# ping www.woodytoys.lab
-ping: mail.woodytoys.lab: Name or service not known
-```
-
-- **Output obtenu :** Name or service not known
-- **Déduction :** Internet fonctionne correctement et le résolveur sait résoudre des noms externes de son réseau types `google.com` mais au niveau résolution des noms locals comme `mail.woodytoys.lab`, il échoue
 
 ### 2.0: Nslookup
 
-- Au niveau du pc de la direction : 
-  - `nslookup woodytoys.lab` 
+- Au niveau du pc de la direction :  
   - `nslookup www.woodytoys.lab` 
-  - `nslookup woodytoys.lab 192.168.0.3`
   - `nslookup www.woodytoys.lab 192.168.0.3`
 
-- Au niveau du resolver : 
-  - `nslookup www.woodytoys.lab 192.168.0.3`
-  - `nslookup woodytoys.lab 192.168.0.3`
-  
-
-### Étape 1 : nslookup woodytoys.lab à partir du pc direction
-- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroger le résolveur par défaut de l'entreprise.
-- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
-
-- **Output obtenu :**
-```bash
-root@direction:/# nslookup woodytoys.lab
-Server:		192.168.0.2
-Address:	192.168.0.2#53
-
-** server can't find woodytoys.lab: NXDOMAIN
-```
-- **Wireshark : (uniquement la trame n°1 et 2)**
-
-<img width="1532" height="192" alt="Capture d&#39;écran 2026-11-24 154706 - Copie" src="https://github.com/user-attachments/assets/7983a931-4465-4e2e-bb71-dd5aa62a8763" />
-
-- **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `woodytoys.lab` n'existe pas.
-
-
-
-### Étape 2 :  nslookup `www.woodytoys.lab` à partir du pc direction
-- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge à nouveaux le résolveur avec un sous-domaine cette fois-ci  
+ 
+### Étape 1 :  nslookup `www.woodytoys.lab` à partir du pc direction
+- On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge à nouveaux le résolveur avec un sous-domaine cette fois-ci  
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
 - **Output obtenu :**
@@ -143,8 +107,9 @@ Address: 192.168.0.2#53
 
 - **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas.
 
-### Étape 3 : nslookup woodytoys.lab 192.168.0.3 à partir du pc direction
-- **Machine et paramètres :**   On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu du résolveur
+
+### Étape 2 : nslookup woodytoys.lab 192.168.0.3 à partir du pc direction
+- On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu du résolveur
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
 - **Output obtenu :**
@@ -155,52 +120,6 @@ Address: 192.168.0.3#53
 *** Can't find woodytoys.lab: No answer
 ```
 - **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
-
-###  Étape 4 : nslookup `www.woodytoys.lab`192.168.0.3 à partir du pc direction
-- **Machine et paramètres :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu passé par le résolveur
-- **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
-- **Output obtenu :**
-```bash
-root@direction:/# nslookup www.woodytoys.lab 192.168.0.3
-Server:		192.168.0.3
-Address:	192.168.0.3#53
-Name:	www.woodytoys.lab
-Address: 192.168.0.4
-```
-- **Wireshark : (uniquement la trame n°10,11,12 et 13)**
-
-<img width="1532" height="192" alt="Capture d&#39;écran 2026-11-24 154706 - Copie" src="https://github.com/user-attachments/assets/7983a931-4465-4e2e-bb71-dd5aa62a8763" />
-
-- **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab`
-
-### Étape 5 : nslookup `www.woodytoys.lab`192.168.0.3 à partir du résolveur
-- **Machine et paramètres :** On est sur le résolveur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu de passé résolveur
-- **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
-- **Output obtenu :**
-```bash
-root@resolver:/# nslookup www.woodytoys.lab 192.168.0.3
-Server:		192.168.0.3
-Address:	192.168.0.3#53
-
-Name:	www.woodytoys.lab
-Address: 192.168.0.4
-```
-- **Déduction :** le serveur soa possède et résout bien `www.woodytoys.lab` contrairement à `woodytoys.lab` comme le cas du pc directeur 
-
-### Étape 6 : nslookup woodytoys.lab 192.168.0.3 à partir du résolveur
-- **Machine et paramètres :**   On est sur le résolveur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu de passé par le résolveur
-
-- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
-- **Output obtenu :**
-```bash
-[root@direction:/#](https://github.com/TekLegacy/Troubleshooting-Admin-I/wiki/Rapport-Troubleshooting-DNS/root@resolver:/)  nslookup woodytoys.lab 192.168.0.3
-Server: 192.168.0.3
-Address: 192.168.0.3#53
-*** Can't find woodytoys.lab: No answer
-```
-- **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab` comme le cas du pc directeur
-
-
 
 
 ## 3. Identification et description du problème
