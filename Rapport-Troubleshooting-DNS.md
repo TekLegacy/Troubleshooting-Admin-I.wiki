@@ -101,25 +101,34 @@ Server: 192.168.0.2
 Address: 192.168.0.2#53
 ** server can't find www.woodytoys.lab: NXDOMAIN
 ```
-- **Wireshark : (uniquement la trame n°5 et 6)**
+- **Wireshark : (uniquement la trame n°1 et 2)**
 
-<img width="1532" height="192" alt="Capture d&#39;écran 2026-11-24 154706 - Copie" src="https://github.com/user-attachments/assets/7983a931-4465-4e2e-bb71-dd5aa62a8763" />
-
-- **Déduction :** Le résolveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas.
+<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
 
 
-### Étape 2 : nslookup woodytoys.lab 192.168.0.3 à partir du pc direction
-- On est sur l'ordinateur du directeur et on fait un nslookup sur woodytoys.lab pour interroge directement le soa au lieu du résolveur
+- **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name` .
 
-- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `woodytoys.lab`.
+
+### Étape 2 : nslookup www.woodytoys.lab 192.168.0.3 à partir du pc direction
+- On est sur l'ordinateur du directeur et on fait un nslookup sur www.woodytoys.lab pour interroge directement le soa au lieu du résolveur
+
+- **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `www.woodytoys.lab`.
 - **Output obtenu :**
 ```bash
-root@direction:/# nslookup woodytoys.lab 192.168.0.3
-Server: 192.168.0.3
-Address: 192.168.0.3#53
-*** Can't find woodytoys.lab: No answer
+root@direction:/# nslookup www.woodytoys.lab 192.168.0.3
+Server:		192.168.0.3
+Address:	192.168.0.3#53
+
+Name:	www.woodytoys.lab
+Address: 192.168.0.4
+
 ```
-- **Déduction :** Le serveur me répond sur le port `53` (donc il me confirme qu'il écoute sur le port 53), mais il me retourne aucune réponse d’adresse pour la racine `woodytoys.lab`
+- **Wireshark : (uniquement la trame n°5,6,7 et 8)**
+
+<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/8b46f737-d70c-4ce4-be3e-58d314044bb6" />
+
+
+- **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), et  il me retourne l'adresse IP de `www.woodytoys.lab`
 
 
 ## 3. Identification et description du problème
