@@ -24,14 +24,14 @@ _**Qui contient:**_
 Lorsqu'un utilisateur utilisait le poste `direction` ou `atelier` sur le réseau local et qu'il voulait atteindre les ressources de l'entreprise ça ne fonctionnait pas comme par exemple `les mails` ou `le site web`
 
 ### Bug observé:
-  - **Résultat attendu :** Le client doit avoir l'accès aux ressources de l'entreprise
+  - **Résultat attendu :** Le client doit avoir l'accès à l'ensemble des ressources de l'entreprise
   - **Résultat obtenu :** Le client peut naviguer partout a travers sur Internet mais quand il veut accéder aux ressources de l'entreprise, là il y a un problème de DNS qui apparaît sur le navigateur internet  
 
 
  ## 2. Analyse côté client des problèmes
 
 ### 1.0: Ping vers 8.8.8.8:
-- **Output attendu :** Réponses ICMP (`0% packet loss`)
+- **Output attendu :** 0% packet loss
 
 ```bash
 root@direction:/# ping 8.8.8.8
@@ -71,16 +71,27 @@ rtt min/avg/max/mdev = 7.878/10.420/14.198/2.220 ms
 - **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4005ms
 - **Déduction :** Le résolveur sait résoudre des noms externes (`google.com`)
 
-### 1.3: Ping vers woodytoys.lab:
+### 1.3: Ping vers www.woodytoys.lab:
 - **Output attendu :** Résolution de nom réussie pour `woodytoys.lab`
 
 ```bash
-root@direction:/# ping woodytoys.lab
-ping: woodytoys.lab: Name or service not known
+root@direction:/# ping www.woodytoys.lab
+ping: www.woodytoys.lab: Name or service not known
 ```
 
 - **Output obtenu :** Name or service not known
-- **Déduction :** Internet fonctionne correctement et le résolveur sait résoudre des noms externes de son réseau types `google.com` mais au niveau résolution des noms locals comme `woodytoys.lab`, il échoue
+- **Déduction :** Internet fonctionne correctement et le résolveur sait résoudre des noms externes de son réseau types `google.com` mais au niveau résolution des noms locals comme `www.woodytoys.lab`, il échoue
+
+### 1.4: Ping vers mail.woodytoys.lab:
+- **Output attendu :** Résolution de nom réussie pour `woodytoys.lab`
+
+```bash
+root@direction:/# ping www.woodytoys.lab
+ping: mail.woodytoys.lab: Name or service not known
+```
+
+- **Output obtenu :** Name or service not known
+- **Déduction :** Internet fonctionne correctement et le résolveur sait résoudre des noms externes de son réseau types `google.com` mais au niveau résolution des noms locals comme `mail.woodytoys.lab`, il échoue
 
 ### 2.0: Nslookup
 
@@ -90,7 +101,7 @@ ping: woodytoys.lab: Name or service not known
   - `nslookup woodytoys.lab 192.168.0.3`
   - `nslookup www.woodytoys.lab 192.168.0.3`
 
-- Sur le resolver : 
+- Au niveau du resolver : 
   - `nslookup www.woodytoys.lab 192.168.0.3`
   - `nslookup woodytoys.lab 192.168.0.3`
   
