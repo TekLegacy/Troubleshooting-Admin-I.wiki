@@ -1,7 +1,7 @@
 # Troubleshooting DNS — Situation 3
 
 - **Auteur :** Jebbour Hatim
-- **Date :** 22/11/2026 --> 24/11/2026
+- **Date :** 22/11/2026 --> 25/11/2026
 - **Usage de l'IA :** Utilisation pour la détection des fautes d'orthographes avec la ligne précis de la faute mais aussi les tournures des phrases à améliorée 
 
 
