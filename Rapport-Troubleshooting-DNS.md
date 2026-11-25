@@ -125,9 +125,9 @@ Address: 192.168.0.3#53
 ## 3. Identification et description du problème
 ### Synthèse et Hypothèse
 * **Indice 1 :** Le ping via une adresse IP ou bien un nom domaine à l’extérieur du réseau fonctionne parfaitement donc le problème vient probablement au niveau de la configuration de zone DNS.
-* **Indice 2 :** Le serveur `soa` nous renvoie et résout bien`www.woodytoys.lab` mais pas pour `woodytoys.lab`
-* **Indice 3 :** Le résolveur communique bien avec le soa mais il renvoie `No such name` pour tout
-* **Hypothèse :** Donc le problème vient probablement au niveau de la configuration de zone DNS.
+* **Indice 2 :** Le serveur `soa` nous renvoie et résout bien`www.woodytoys.lab` mais pas  quand il y a un intermédiaire au milieux (le résolveur) 
+
+* **Hypothèse :** Donc le problème vient probablement au niveau de la configuration de zone DNS du résolveur.
 
 ### Vérification du fichier `/etc/bind/named.conf` dans le résolveur
 ```bash
