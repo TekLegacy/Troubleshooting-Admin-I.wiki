@@ -109,8 +109,8 @@ Address: 192.168.0.2#53
 - **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name` .
 
 
-### Étape 2 : nslookup www.woodytoys.lab 192.168.0.3 à partir du pc direction
-- On est sur l'ordinateur du directeur et on fait un nslookup sur www.woodytoys.lab pour interroge directement le soa au lieu du résolveur
+### Étape 2 : nslookup `www.woodytoys.lab` 192.168.0.3 à partir du pc direction
+- On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu du résolveur
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `www.woodytoys.lab`.
 - **Output obtenu :**
@@ -130,6 +130,29 @@ Address: 192.168.0.4
 
 - **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), et  il me retourne l'adresse IP de `www.woodytoys.lab`
 
+### 3.0: netstat
+
+- Et pour terminer l'analyse on va regarde du coté du serveur SOA si il écoute vraiment sur le port 53 malgré les confirmation précédente 
+
+- **Output obtenu :**
+```bash
+root@soa:/# netstat -ntlup
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 192.168.0.3:53          0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 192.168.0.3:53          0.0.0.0:*               LISTEN      573/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      573/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      573/named           
+udp        0      0 192.168.0.3:53          0.0.0.0:*                           573/named           
+udp        0      0 192.168.0.3:53          0.0.0.0:*                           573/named           
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named 
+```
+- **Déduction :** Donc on peut confirmé a 999999999% que le serveur écoute bien sur le port 53 
 
 ## 3. Identification et description du problème
 ### Synthèse et Hypothèse
