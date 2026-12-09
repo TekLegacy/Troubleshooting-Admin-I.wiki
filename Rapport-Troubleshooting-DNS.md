@@ -152,7 +152,7 @@ udp        0      0 192.168.0.3:53          0.0.0.0:*                           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named 
 ```
-- **Déduction :** Donc on peut confirmé a 999999999% que le serveur écoute bien sur le port 53 
+- **Déduction :** A l'instant présent, on peut confirmé avec certitude que le serveur écoute bien sur le port 53 
 
 ## 3. Identification et description du problème
 ### Synthèse et Hypothèse
