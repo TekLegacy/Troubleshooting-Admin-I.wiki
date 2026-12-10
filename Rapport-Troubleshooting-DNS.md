@@ -171,8 +171,7 @@ root@resolver:/# named -g
 10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'
  ```
 
-- **Déduction :** À l'instant présent, on peut observée que le résolveur tente de résoudre woodytoys.lab via le serveurs DNS externes au lieu de la transférer la requête vers le serveur DNS interne donc ce qui aboutit à un ncache nxdomain
-
+- **Déduction :** On constate ici que le résolveur cherche `woodytoys.lab` via les serveurs DNS externes au lieu de le transférer au serveur interne (SOA) de l'entreprise  
 
 
 ## 3. Identification et description du problème
