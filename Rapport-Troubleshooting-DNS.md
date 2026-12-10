@@ -130,6 +130,26 @@ Address: 192.168.0.4
 
 - **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), et  il me retourne l'adresse IP de `www.woodytoys.lab`
 
+### 4.0: Logs named -g (résolveur) 
+
+-Et pour confirmer l'origine du problème, on va regarder du côté des logs du serveur résolveur lors d'une requête vers `woodytoys.lab` depuis le poste directeur
+
+- **Output obtenu :**
+```bash
+root@resolver:/# named -g
+10-Dec-2026 14:04:28.991 listening on IPv4 interface lo, 127.0.0.1#53
+10-Dec-2026 14:04:28.992 listening on IPv4 interface eth0, 192.168.0.2#53
+...
+10-Dec-2026 14:05:51.006 network unreachable resolving './NS/IN': 2001:500:1::53#53
+10-Dec-2026 14:05:51.006 network unreachable resolving 'lab/NS/IN': 2001:500:a8::e#53
+10-Dec-2026 14:05:51.022 network unreachable resolving 'woodytoys.lab/A/IN': 2001:503:ba3e::2:30#53
+10-Dec-2026 14:05:51.022 resolver priming query complete: success
+10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'
+ ```
+
+- **Déduction :** À l'instant présent, on peut observée que le résolveur tente de résoudre woodytoys.lab via le serveurs DNS externes au lieu de la transférer la requête vers le serveur DNS interne donc ce qui aboutit à un ncache nxdomain
+
+
 ### 3.0: netstat
 
 - Et pour terminer l'analyse on va regarde du coté du serveur SOA si il écoute vraiment sur le port 53 malgré les confirmation précédente 
