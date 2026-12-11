@@ -152,7 +152,7 @@ udp        0      0 192.168.0.3:53          0.0.0.0:*                           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named 
 ```
-- **Déduction :** A l'instant présent, on peut confirmé avec certitude que le serveur écoute bien sur le port 53 
+- **Déduction :** A l'instant présent, on peut confirmé avec certitude que le serveur écoute bien sur le port 53 mais aussi que le named l'entend aussi
 
 ### 4.0: Logs named -g (résolveur) 
 
