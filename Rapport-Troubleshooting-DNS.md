@@ -248,6 +248,7 @@ zone "woodytoys.lab" IN {
 };
 ```
 ## 5. Preuve de bon fonctionnement
+- **Output attendu :** Résolution de nom réussie (`www.woodytoys.lab`)
 ```bash
 root@direction:/# ping www.woodytoys.lab
 PING www.woodytoys.lab (192.168.0.4) 56(84) bytes of data.
@@ -264,3 +265,6 @@ PING www.woodytoys.lab (192.168.0.4) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.192/0.464/0.733/0.200 ms
 
 ```
+
+- **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4005ms
+- **Déduction :** Le résolveur sait maintenait résoudre `www.woodytoys.lab`
