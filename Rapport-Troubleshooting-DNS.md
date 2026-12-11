@@ -71,7 +71,7 @@ rtt min/avg/max/mdev = 7.878/10.420/14.198/2.220 ms
 - **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4005ms
 - **Déduction :** Le résolveur sait résoudre des noms externes (`google.com`)
 
-### 1.3: Ping vers www.woodytoys.lab:
+### 1.2: Ping vers `www.woodytoys.lab`:
 - **Output attendu :** Résolution de nom réussie pour `woodytoys.lab`
 
 ```bash
@@ -85,13 +85,8 @@ ping: www.woodytoys.lab: Name or service not known
 
 ### 2.0: Nslookup
 
-- Au niveau du pc de la direction :  
-  - `nslookup www.woodytoys.lab` 
-  - `nslookup www.woodytoys.lab 192.168.0.3`
-
- 
 ### Étape 1 :  nslookup `www.woodytoys.lab` à partir du pc direction
-- On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge à nouveaux le résolveur avec un sous-domaine cette fois-ci  
+- **Description :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge à nouveaux le résolveur avec un sous-domaine cette fois-ci  
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associé à `www.woodytoys.lab`
 - **Output obtenu :**
@@ -104,8 +99,8 @@ Address: 192.168.0.2#53
 
 - **Wireshark : Analyse détaillée de la capture (uniquement la trame n°1 et 2)**
 
-  - Trame n°1 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`
-  - Trame n°2 : Le résolveur nous répond avec le code d'erreur No such name
+  - **Trame n°1 :** Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`
+  - **Trame n°2 :** Le résolveur nous répond avec le code d'erreur No such name
 
 <img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
 
@@ -114,7 +109,7 @@ Address: 192.168.0.2#53
 
 
 ### Étape 2 : nslookup `www.woodytoys.lab` 192.168.0.3 à partir du pc direction
-- On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu du résolveur
+- **Description :** On est sur l'ordinateur du directeur et on fait un nslookup sur `www.woodytoys.lab` pour interroge directement le soa au lieu du résolveur
 
 - **Output attendu :** Donne une réponse valide avec l'adresse IP associée à `www.woodytoys.lab`.
 - **Output obtenu :**
@@ -129,20 +124,20 @@ Address: 192.168.0.4
 ```
 - **Wireshark : Analyse détaillée de la capture (uniquement la trame n°5,6,7 et 8)**
 
-  - Trame n°5 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
+  - **Trame n°5 :** Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
 
-  - Trame n°6 : le serveur SOA répond positivement avec l'adresse IP 192.168.0.4 qui est associée à `www.woodytoys.lab`
+  - **Trame n°6 :** le serveur SOA répond positivement avec l'adresse IP 192.168.0.4 qui est associée à `www.woodytoys.lab`
 
-  - Trame n°7 : Automatiquement après la résolution de l'ipv4, Le poste direction envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`
+  - **Trame n°7 :** Automatiquement après la résolution de l'ipv4, Le poste direction envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`
 
-  - Trame n°8 : Le serveur SOA répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA `soa.woodytoys.lab`
+  - **Trame n°8 :** Le serveur SOA répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA `soa.woodytoys.lab`
 
 <img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/8b46f737-d70c-4ce4-be3e-58d314044bb6" />
 
 
 - **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), et  il me retourne l'adresse IP de `www.woodytoys.lab`
 
-### 3.0: netstat
+### 3.0: Netstat
 
 - Et pour terminer l'analyse on va regarde du coté du serveur SOA si il écoute vraiment sur le port 53 malgré les confirmation précédente 
 
@@ -167,8 +162,7 @@ udp        0      0 127.0.0.1:53            0.0.0.0:*                           
 - **Déduction :** A l'instant présent, on peut confirmé avec certitude que le serveur écoute bien sur le port 53 mais aussi que le `named` est bien actif
 
 ### 4.0: Logs named -g (résolveur) 
-
-- Et pour confirmer l'origine du problème, on va regarder du côté des logs du serveur résolveur lors d'une requête vers `woodytoys.lab` depuis le poste directeur
+Et pour confirmer l'origine du problème, on va regarder du côté des logs du serveur résolveur lors d'une requête vers `woodytoys.lab` depuis le poste directeur
 
 - **Output obtenu :**
 ```bash
@@ -183,9 +177,8 @@ root@resolver:/# named -g
 10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'
  ```
 
-- **Déduction :** 
-- On constate ici que le résolveur cherche `woodytoys.lab` via les serveurs DNS externes au lieu de le transférer au serveur interne (SOA) de l'entreprise
-- Aussi on peut constaté qu'il y a deux success 
+- **Déduction :** On constate ici que le résolveur cherche `woodytoys.lab` via les serveurs DNS externes au lieu de le transférer au serveur interne (SOA) de l'entreprise
+- Aussi on peut constaté qu'il y a deux `success` 
  
   - `10-Dec-2026 14:05:51.022 resolver priming query complete: success` : ce message nous indique que le résolveur a réussi a communique uniquement le serveur DNS (Top-Level Domain)
   - `10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'` : ce message nous indique que le résolveur a reçu une réponse de la part du serveur au niveau du log avec réponse `success` mais en réalité il n'a pas reçu l'adresse IP de 
