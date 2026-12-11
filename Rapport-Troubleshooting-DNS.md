@@ -122,7 +122,7 @@ Address: 192.168.0.4
 - **Déduction :** Le serveur SOA écoute bien sur le port `53` (confirmé par `nslookup` et la capture Wireshark) et renvoie l'adresse IP de `www.woodytoys.lab`.
 
 ### 3.0 : Netstat
-- Pour terminer l'analyse, vérifions du côté du serveur SOA s'il écoute vraiment sur le port `53` malgré les confirmations précédentes.
+Pour terminer l'analyse, vérifions du côté du serveur SOA s'il écoute vraiment sur le port `53` malgré les confirmations précédentes.
 
 - **Output obtenu :**
 ```bash
@@ -142,7 +142,7 @@ udp        0      0 192.168.0.3:53          0.0.0.0:*                           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named 
 ```
-- **Déduction :** À l'instant présent, on peut confirmer avec certitude que le serveur écoute bien sur le port `53` et que le service `named` est actif.
+- **Déduction :** À l'instant présent, on peut confirmer que le serveur écoute bien sur le port `53` et que le service `named` est bien actif.
 
 ### 4.0 : Logs `named -g` (résolveur)
 Pour confirmer l'origine du problème, observons les logs du serveur résolveur lors d'une requête vers `woodytoys.lab` depuis le poste `direction`.
@@ -162,14 +162,14 @@ root@resolver:/# named -g
 
 - **Déduction :** On constate ici que le résolveur cherche `woodytoys.lab` via les serveurs DNS externes au lieu de le transférer au serveur interne (SOA) de l'entreprise.
 - On observe également deux entrées contenant `success` :
-  - `10-Dec-2026 14:05:51.022 resolver priming query complete: success` : ce message indique que le résolveur a réussi à communiquer avec les serveurs DNS.
-  - `10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'` : ce message indique que le résolveur a reçu une réponse au niveau du log avec le statut `success`, mais qu'il n'a pas obtenu d'adresse IP valide (`nxdomain` mis en cache).
+  - `10-Dec-2026 14:05:51.022 resolver priming query complete: success` : ce message indique que le résolveur a réussi à communiquer avec les serveurs DNS (Top-Level Domain).
+  - `10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'` : ce message indique que le résolveur a reçu une réponse de la part du serveur au niveau du log avec réponse success mais en réalité il n'a pas reçu l'adresse IP de `www.woodytoys.lab`
 
 ## 3. Identification et description du problème
 
 ### Synthèse et hypothèse
-- **Indice 1 :** Le ping via une adresse IP ou un nom de domaine à l'extérieur du réseau fonctionne correctement ; le problème vient donc probablement de la configuration DNS.
-- **Indice 2 :** Le serveur `soa` résout bien `www.woodytoys.lab`, mais pas lorsqu'il y a un intermédiaire au milieu (le résolveur).
+- **Indice 1 :** Le ping via une adresse IP ou un nom de domaine à l'extérieur du réseau fonctionne correctement ; le problème vient donc probablement de la configuration de la zone DNS.
+- **Indice 2 :** Le serveur `soa` nous renvoie et résout bien `www.woodytoys.lab` mais pas quand il y a un intermédiaire au milieux (le résolveur)
 
 - **Hypothèse :** Le problème provient probablement de la configuration de zone DNS sur le résolveur.
 
