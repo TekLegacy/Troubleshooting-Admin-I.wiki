@@ -171,8 +171,13 @@ root@resolver:/# named -g
 10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'
  ```
 
-- **Déduction :** On constate ici que le résolveur cherche `woodytoys.lab` via les serveurs DNS externes au lieu de le transférer au serveur interne (SOA) de l'entreprise  
-
+- **Déduction :** 
+- On constate ici que le résolveur cherche `woodytoys.lab` via les serveurs DNS externes au lieu de le transférer au serveur interne (SOA) de l'entreprise
+- Aussi on peut constaté qu'il y a deux success 
+ 
+  - `10-Dec-2026 14:05:51.022 resolver priming query complete: success` : ce message nous indique que le résolveur a réussi a communique uniquement le serveur DNS (Top-Level Domain)
+  - `10-Dec-2026 14:05:51.091 success resolving 'woodytoys.lab/A' after disabling qname minimization due to 'ncache nxdomain'` : ce message nous indique que le résolveur a reçu une réponse de la part du serveur au niveau du log avec réponse `success` mais en réalité il n'a pas reçu l'adresse IP de 
+`www.woodytoys.lab`
 
 ## 3. Identification et description du problème
 ### Synthèse et Hypothèse
