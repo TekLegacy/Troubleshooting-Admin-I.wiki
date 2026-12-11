@@ -212,7 +212,7 @@ zone "." IN {
     file "/usr/share/dns/root.hints";
 };
 ```
-Et donc il manquait juste la zone ´woodytoys.lab´  pour que ça fonctionne.
+Et donc il manquait juste la zone `woodytoys.lab`  pour que ça fonctionne.
 
 ## 4. Proposition de solution
 
