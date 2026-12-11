@@ -129,13 +129,13 @@ Address: 192.168.0.4
 ```
 - **Wireshark : Analyse détaillée de la capture (uniquement la trame n°5,6,7 et 8)**
 
- - Trame n°5 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
+  - Trame n°5 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
 
- - Trame n°6 : le serveur SOA répond positivement avec l'adresse IP 192.168.0.4 qui est associée à `www.woodytoys.lab`
+  - Trame n°6 : le serveur SOA répond positivement avec l'adresse IP 192.168.0.4 qui est associée à `www.woodytoys.lab`
 
- - Trame n°7 : Automatiquement après la résolution de l'ipv4, Le poste direction envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`
+  - Trame n°7 : Automatiquement après la résolution de l'ipv4, Le poste direction envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`
 
- - Trame n°8 : Le serveur SOA répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA `soa.woodytoys.lab`
+  - Trame n°8 : Le serveur SOA répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA `soa.woodytoys.lab`
 
 <img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/8b46f737-d70c-4ce4-be3e-58d314044bb6" />
 
@@ -164,7 +164,7 @@ udp        0      0 192.168.0.3:53          0.0.0.0:*                           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named 
 ```
-- **Déduction :** A l'instant présent, on peut confirmé avec certitude que le serveur écoute bien sur le port 53 mais aussi que le named l'entend aussi
+- **Déduction :** A l'instant présent, on peut confirmé avec certitude que le serveur écoute bien sur le port 53 mais aussi que le `named` est bien actif
 
 ### 4.0: Logs named -g (résolveur) 
 
