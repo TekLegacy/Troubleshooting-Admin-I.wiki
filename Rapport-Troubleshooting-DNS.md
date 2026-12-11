@@ -101,13 +101,13 @@ Server: 192.168.0.2
 Address: 192.168.0.2#53
 ** server can't find www.woodytoys.lab: NXDOMAIN
 ```
+
 - **Wireshark : Analyse détaillée de la capture (uniquement la trame n°1 et 2)**
 
-<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
-
-  - Trame n°1 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A au résolveur (192.168.0.2) pour résoudre le nom www.woodytoys.lab
+  - Trame n°1 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`
   - Trame n°2 : Le résolveur nous répond avec le code d'erreur No such name
 
+<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
 
 
 - **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name` .
@@ -127,7 +127,15 @@ Name:	www.woodytoys.lab
 Address: 192.168.0.4
 
 ```
-- **Wireshark : (uniquement la trame n°5,6,7 et 8)**
+- **Wireshark : Analyse détaillée de la capture (uniquement la trame n°5,6,7 et 8)**
+
+ -Trame n°5 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
+
+ -Trame n°6 : le serveur SOA (192.168.0.3) répond positivement avec l'adresse IP 192.168.0.4 qui est associée à www.woodytoys.lab
+
+ -Trame n°7 : Automatiquement après la résolution de l'ipv4, Le poste direction (192.168.0.10) envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour www.woodytoys.lab.
+
+ -Trame n°8 : Le serveur SOA (192.168.0.3) répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA soa.woodytoys.lab
 
 <img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/8b46f737-d70c-4ce4-be3e-58d314044bb6" />
 
