@@ -1,6 +1,6 @@
 # Troubleshooting DNS — Situation 3
 
-- **Auteur :** **Jebbour** Hatim
+- **Auteur :** Jebbour Hatim
 - **Date :** 22/11/2026 --> 25/11/2026 // 10/12/2026 --> 11/12/2026
 - **Usage de l'IA :** Utilisation pour la détection des fautes d'orthographes avec la ligne précis de la faute mais aussi les tournures des phrases à améliorée 
 
@@ -129,13 +129,13 @@ Address: 192.168.0.4
 ```
 - **Wireshark : Analyse détaillée de la capture (uniquement la trame n°5,6,7 et 8)**
 
- -Trame n°5 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
+ - Trame n°5 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A directement au serveur SOA (192.168.0.3) pour résoudre le nom `www.woodytoys.lab`
 
- -Trame n°6 : le serveur SOA (192.168.0.3) répond positivement avec l'adresse IP 192.168.0.4 qui est associée à www.woodytoys.lab
+ - Trame n°6 : le serveur SOA répond positivement avec l'adresse IP 192.168.0.4 qui est associée à `www.woodytoys.lab`
 
- -Trame n°7 : Automatiquement après la résolution de l'ipv4, Le poste direction (192.168.0.10) envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour www.woodytoys.lab.
+ - Trame n°7 : Automatiquement après la résolution de l'ipv4, Le poste direction envoie une seconde requête de type AAAA vers le serveur SOA (192.168.0.3) pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`
 
- -Trame n°8 : Le serveur SOA (192.168.0.3) répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA soa.woodytoys.lab
+ - Trame n°8 : Le serveur SOA répond sans trouvée une adresse en ipv6 trouvée mais il retourne l'enregistrement d'autorité SOA `soa.woodytoys.lab`
 
 <img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/8b46f737-d70c-4ce4-be3e-58d314044bb6" />
 
