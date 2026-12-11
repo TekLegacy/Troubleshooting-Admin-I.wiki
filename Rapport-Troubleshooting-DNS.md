@@ -101,9 +101,13 @@ Server: 192.168.0.2
 Address: 192.168.0.2#53
 ** server can't find www.woodytoys.lab: NXDOMAIN
 ```
-- **Wireshark : (uniquement la trame n°1 et 2)**
+- **Wireshark : Analyse détaillée de la capture (uniquement la trame n°1 et 2)**
 
 <img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
+
+  - Trame n°1 : Le poste direction (192.168.0.10) envoie une requête DNS `Standard query` de type A au résolveur (192.168.0.2) pour résoudre le nom www.woodytoys.lab
+  - Trame n°2 : Le résolveur nous répond avec le code d'erreur No such name
+
 
 
 - **Déduction :** Le résolveur écoute bien sur le port `53` (grâce a la commande nslookup et la capture de Wireshark qui peuvent me confirme), mais il m'indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name` .
