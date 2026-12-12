@@ -137,7 +137,7 @@ Address: 192.168.0.4
 <img width="1445" height="131" alt="Capture d&#39;écran 2026-12-12 134240" src="https://github.com/user-attachments/assets/7aa75c8e-f2e3-4bab-86e0-2737670c106b" />
 
 
-- **Déduction :** /////////.
+- **Déduction :**La résolution DNS fonctionne bien et renvoie l'adresse IP de `www.woodytoys.lab`.
 
 
 
@@ -166,4 +166,4 @@ Address: 192.168.0.4
 <img width="1587" height="122" alt="Capture d&#39;écran 2026-12-12 135122" src="https://github.com/user-attachments/assets/e2090254-065e-4c86-8e89-27be9776df76" />
 
 
-- **Déduction :** ////////////.
+- **Déduction :** Le DNS renvoie un alias CNAME vers `www.woodytoys.lab` au lieu de `blog.woodytoys.lab`  ce qui oriente vers le site principal. 
