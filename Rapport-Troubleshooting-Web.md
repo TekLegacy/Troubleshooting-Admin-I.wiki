@@ -187,5 +187,5 @@ tcp6       0      0 :::8000                 :::*                    LISTEN      
 #### Synthèse et hypothèse
 - **Indice 1 :** Le ping vers `8.8.8.8` et la résolution des noms vers `ephec.be`, `www.woodytoys.lab` et `blog.woodytoys.lab` fonctionnent
 
-- **Indice 2 :** Le DNS redirige `blog.woodytoys.lab` vers `www.woodytoys.lab`, et le serveur web fait tourner le site blog sur le port `8000` au lieu d'utilisé le port `80`.
+- **Indice 2 :** Le DNS redirige `blog.woodytoys.lab` vers `www.woodytoys.lab`, et le serveur web fait tourner avec deux port differents `(80 et 8000)`.
 - **Hypothèse :** Le stagiaire a mal réglé le site blog sur le mauvais port dans la configuration du serveur web.
