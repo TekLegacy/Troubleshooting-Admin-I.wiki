@@ -129,15 +129,15 @@ Address: 192.168.0.4
 ```
 
 - **Wireshark : Analyse détaillée de la capture (uniquement les trames n° 1 et 2)**
-  - **Trame n° 1 :** Le poste `atelier` (192.168.0.10) envoie une requête DNS `Standard query` de type `A` au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
+  - **Trame n° 1 :** Le poste `atelier` (192.168.0.10) envoie une requête DNS ` au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
   - **Trame n° 2 :** Le résolveur répond positivement avec l'adresse IP 192.168.0.4 associée à `www.woodytoys.lab`.
-  - **Trame n° 3 :** Automatiquement après la résolution IPv4, le poste `atelier` envoie une seconde requête de type AAAA pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`.
+  - **Trame n° 3 :** Automatiquement après la résolution IPv4, le poste `atelier` envoie une seconde requête pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`.
   - **Trame n° 4 :** Le résolveur répond qu'aucune adresse IPv6 n'a été trouvée, mais il retourne l'enregistrement d'autorité SOA (`soa.woodytoys.lab`).
 
 <img width="1445" height="131" alt="Capture d&#39;écran 2026-12-12 134240" src="https://github.com/user-attachments/assets/7aa75c8e-f2e3-4bab-86e0-2737670c106b" />
 
 
-- **Déduction :**La résolution DNS fonctionne bien et renvoie l'adresse IP de `www.woodytoys.lab`.
+- **Déduction :** La résolution DNS fonctionne bien et renvoie l'adresse IP de `www.woodytoys.lab`.
 
 
 
@@ -158,12 +158,12 @@ Address: 192.168.0.4
 ```
 
 - **Wireshark : Analyse détaillée de la capture (uniquement les trames n° 1 et 2)**
-  - **Trame n° 1 :** Le poste `atelier` (192.168.0.10) envoie une requête DNS `Standard query` de type `A` au résolveur (192.168.0.2) pour résoudre le nom `blog.woodytoys.lab`.
-  - **Trame n° 2 :** Le résolveur répond positivement avec l'adresse IP 192.168.0.4 associée à `www.woodytoys.lab`.
+  - **Trame n° 1 :** Le poste `atelier` (192.168.0.10) envoie une requête DNS au résolveur (192.168.0.2) pour résoudre le nom `blog.woodytoys.lab`.
+  - **Trame n° 2 :** Le résolveur répond avec un `CNAME` avec l'adresse IP 192.168.0.4 associée à `www.woodytoys.lab`.
   - **Trame n° 3 :** Automatiquement après la résolution IPv4, le poste `atelier` envoie une seconde requête de type AAAA pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`.
   - **Trame n° 4 :** Le résolveur répond qu'aucune adresse IPv6 n'a été trouvée, mais il retourne l'enregistrement d'autorité SOA (`soa.woodytoys.lab`).
 
 <img width="1587" height="122" alt="Capture d&#39;écran 2026-12-12 135122" src="https://github.com/user-attachments/assets/e2090254-065e-4c86-8e89-27be9776df76" />
 
 
-- **Déduction :** Le DNS renvoie un alias CNAME vers `www.woodytoys.lab` au lieu de `blog.woodytoys.lab`  ce qui oriente vers le site principal. 
+- **Déduction :** Le DNS renvoie un alias CNAME vers `www.woodytoys.lab` au lieu de `blog.woodytoys.lab` ce qui oriente vers le site principal. 
