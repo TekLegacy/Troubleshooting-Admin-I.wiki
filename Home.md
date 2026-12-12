@@ -2,4 +2,4 @@
 
 * [Rapport Troubleshooting DNS — Situation 3](https://github.com/TekLegacy/Troubleshooting-Admin-I/wiki/Rapport-Troubleshooting-DNS)
 
-* [Rapport Troubleshooting Web](https://github.com/TekLegacy/Troubleshooting-Admin-I/wiki/Rapport-Troubleshooting-Web)
+* [Rapport Troubleshooting Web — Situation 1](https://github.com/TekLegacy/Troubleshooting-Admin-I/wiki/Rapport-Troubleshooting-Web)
