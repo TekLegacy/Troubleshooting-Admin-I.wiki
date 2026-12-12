@@ -161,6 +161,7 @@ Address: 192.168.0.4
   - **Trame n° 1 :** Le poste `direction` (192.168.0.10) envoie une requête DNS `Standard query` de type `A` au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
   - **Trame n° 2 :** Le résolveur répond avec le code d'erreur `No such name`.
 
-<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
+<img width="1587" height="122" alt="Capture d&#39;écran 2026-12-12 135122" src="https://github.com/user-attachments/assets/e2090254-065e-4c86-8e89-27be9776df76" />
 
-- **Déduction :** Le résolveur écoute bien sur le port `53` (confirmé par `nslookup` et la capture Wireshark), mais il indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name`.
+
+- **Déduction :** ////////////.
