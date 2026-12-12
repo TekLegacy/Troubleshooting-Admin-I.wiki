@@ -167,3 +167,17 @@ Address: 192.168.0.4
 
 
 - **Déduction :** Le DNS renvoie un alias CNAME vers `www.woodytoys.lab` au lieu de `blog.woodytoys.lab` ce qui oriente vers le site principal. 
+
+
+### 3.0 : Netstat
+Pour terminer l'analyse, vérifions du côté du serveur `WWW`
+
+- **Output obtenu :**
+```bash
+root@www:/# netstat -ntlup
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp6       0      0 :::80                   :::*                    LISTEN      952/apache2         
+tcp6       0      0 :::8000                 :::*                    LISTEN      952/apache2 
+```
+- **Déduction :** À l'instant présent, nous pouvons dire que le serveur est actif et écoute sur deux ports différents (`80 et 8000`)
