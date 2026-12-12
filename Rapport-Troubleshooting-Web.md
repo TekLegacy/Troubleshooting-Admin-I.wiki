@@ -1,7 +1,7 @@
 # Troubleshooting Web — Situation x
 
 - **Auteur :** Jebbour Hatim
-- **Date :** ///
+- **Date :** 12/12/2026 -->
 - **Usage de l'IA :** //
 
 ## 1. Bug Report
@@ -16,4 +16,97 @@ _**Qui contient :**_
 - Un résolveur (`192.168.0.2`), 
 - Un serveur SOA (`192.168.0.3`), 
 - Un serveur applicatif `www` (`192.168.0.4`), 
-- Un serveur applicatif `mail` (`192.168.0.5`).
+- Un serveur applicatif `mail` (`192.168.0.5`)
+
+### Circonstances du bug :
+Lorsqu'un utilisateur utilisait le poste `direction` ou `atelier` sur le réseau local de l'entreprise et souhaitait accéder au site web `blog.woodytoys.lab` pour voir les blogs, le site web le redirigé vers le site web principal (`www.woodytoys.lab`) au lieu de la page blog
+
+
+### Bug observé :
+- **Résultat attendu :** Le client doit avoir accès a l'ensembles des site web de l'entreprise
+- **Résultat obtenu :** Le client peut naviguer partout sur Internet, mais dès que l'employée veut consulté le site web des blogs, le navigateur lui redirige vers la page principale .
+
+## 2. Analyse côté client des problèmes
+
+
+### 1.0 : Ping vers 8.8.8.8
+- **Output attendu :** 0 % de perte de paquets (`0% packet loss`).
+```bash
+root@atelier:/# ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=127 time=6.40 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=127 time=6.95 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=127 time=6.97 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=127 time=6.64 ms
+64 bytes from 8.8.8.8: icmp_seq=5 ttl=127 time=9.03 ms
+^C
+--- 8.8.8.8 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 6.399/7.198/9.028/0.939 ms
+```
+- **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4006ms 
+- **Déduction :** La connectivité réseau vers Internet fonctionne correctement.
+
+
+
+### 1.1 : Ping vers ephec.be
+- **Output attendu :** Résolution de nom réussie (`ephec.be`).
+```bash
+root@atelier:/# ping ephec.be
+PING ephec.be (185.162.31.218) 56(84) bytes of data.
+64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=1 ttl=127 time=5.99 ms
+64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=2 ttl=127 time=7.16 ms
+64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=3 ttl=127 time=9.22 ms
+64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=4 ttl=127 time=7.67 ms
+64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=5 ttl=127 time=6.83 ms
+64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=6 ttl=127 time=6.61 ms
+^C
+--- ephec.be ping statistics ---
+6 packets transmitted, 6 received, 0% packet loss, time 5012ms
+rtt min/avg/max/mdev = 5.990/7.245/9.217/1.018 ms
+```
+- **Output obtenu :** 6 packets transmitted, 6 received, 0% packet loss, time 5012ms
+- **Déduction :** Le résolveur sait résoudre des noms externes (`ephec.be`).
+
+
+
+### 1.2 : Ping vers `www.woodytoys.lab`
+- **Output attendu :** Résolution de nom réussie pour `www.woodytoys.lab`.
+```bash
+root@atelier:/# ping www.woodytoys.lab
+PING www.woodytoys.lab (192.168.0.4) 56(84) bytes of data.
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=1 ttl=64 time=0.231 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=2 ttl=64 time=1.16 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=3 ttl=64 time=0.647 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=4 ttl=64 time=0.533 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=5 ttl=64 time=0.277 ms
+^C
+--- www.woodytoys.lab ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4095ms
+rtt min/avg/max/mdev = 0.231/0.570/1.163/0.334 ms
+
+```
+- **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4095ms
+- **Déduction :** La résolution des noms interne DNS fonctionne (`www.woodytoys.lab`).
+
+
+
+### 1.3 : Ping vers `blog.woodytoys.lab`
+- **Output attendu :** Résolution de nom réussie pour `woodytoys.lab`.
+```bash
+root@atelier:/# ping blog.woodytoys.lab
+PING www.woodytoys.lab (192.168.0.4) 56(84) bytes of data.
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=1 ttl=64 time=0.228 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=2 ttl=64 time=0.822 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=3 ttl=64 time=0.701 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=4 ttl=64 time=1.26 ms
+64 bytes from www.woodytoys.lab (192.168.0.4): icmp_seq=5 ttl=64 time=0.611 ms
+^C
+--- www.woodytoys.lab ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4059ms
+rtt min/avg/max/mdev = 0.228/0.723/1.256/0.332 ms
+
+```
+- **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4059ms
+- **Déduction :** on peut constaté qu'il renvoie l'adresse IP de `www.woodytoys.lab`.
+
