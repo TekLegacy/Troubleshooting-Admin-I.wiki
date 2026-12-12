@@ -1,4 +1,4 @@
-# Troubleshooting Web — Situation x
+# Troubleshooting Web — Situation 1
 
 - **Auteur :** Jebbour Hatim
 - **Date :** 12/12/2026 -->
