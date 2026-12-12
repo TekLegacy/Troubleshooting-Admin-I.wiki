@@ -264,3 +264,11 @@ Il faut changé la valeur `<VirtualHost *:8000>` par `<VirtualHost *:80>`
 	#Include conf-available/serve-cgi-bin.conf
 </VirtualHost>
 ```
+
+## 5. Preuve de bon fonctionnement
+- **Output attendu :** Résolution de nom réussie (`www.woodytoys.lab`).
+```bash
+root@direction:/# links http://blog.woodytoys.lab
+```
+- **Output obtenu :** 
+<img width="806" height="571" alt="Capture d&#39;écran 2026-12-12 162011" src="https://github.com/user-attachments/assets/5a04156a-7257-40f1-ab66-ca9ab3e36f56" />
