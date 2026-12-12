@@ -191,8 +191,7 @@ tcp6       0      0 :::8000                 :::*                    LISTEN      
 - **Hypothèse :** Le stagiaire a mal réglé le site blog sur le mauvais port dans la configuration du serveur web.
 
 
-### Vérification du fichier `/etc/apache2/sites-available/blog-woodytoys-lab.conf
-` dans le serveur `www`
+### Vérification du fichier `/etc/apache2/sites-available/blog-woodytoys-lab.conf` dans le serveur `www`
 ```bash
 <VirtualHost *:8000>
 	# The ServerName directive sets the request scheme, hostname and port that
@@ -230,7 +229,7 @@ Il faut changé la valeur `<VirtualHost *:8000>` par `<VirtualHost *:80>`
 
 ## 4. Proposition de solution
 ### Changements effectués :
-- changement de valeur dans <VirtualHost *:> ` dans le fichier `/etc/apache2/sites-available/blog-woodytoys-lab.conf`.
+- Changement de valeur dans `<VirtualHost *:>` dans le fichier `/etc/apache2/sites-available/blog-woodytoys-lab.conf `.
 - Redémarrage du service `apache2ctl restart`.
 
 ```bash
