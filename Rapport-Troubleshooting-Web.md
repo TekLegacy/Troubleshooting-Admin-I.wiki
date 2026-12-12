@@ -189,3 +189,79 @@ tcp6       0      0 :::8000                 :::*                    LISTEN      
 
 - **Indice 2 :** Le DNS redirige `blog.woodytoys.lab` vers `www.woodytoys.lab`, et le serveur web fait tourner avec deux port différents `(80 et 8000)`.
 - **Hypothèse :** Le stagiaire a mal réglé le site blog sur le mauvais port dans la configuration du serveur web.
+
+
+### Vérification du fichier `/etc/apache2/sites-available/blog-woodytoys-lab.conf
+` dans le serveur `www`
+```bash
+<VirtualHost *:8000>
+	# The ServerName directive sets the request scheme, hostname and port that
+	# the server uses to identify itself. This is used when creating
+	# redirection URLs. In the context of virtual hosts, the ServerName
+	# specifies what hostname must appear in the request's Host: header to
+	# match this virtual host. For the default virtual host (this file) this
+	# value is not decisive as it is used as a last resort host regardless.
+	# However, you must set it for any further virtual host explicitly.
+	
+	ServerName blog.woodytoys.lab
+
+	ServerAdmin webmaster@localhost
+	DocumentRoot /var/www/html/blog/
+
+	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+	# error, crit, alert, emerg.
+	# It is also possible to configure the loglevel for particular
+	# modules, e.g.
+	#LogLevel info ssl:warn
+
+	ErrorLog ${APACHE_LOG_DIR}/blog/error.log
+	CustomLog ${APACHE_LOG_DIR}/blog/access.log combined
+
+	# For most configuration files from conf-available/, which are
+	# enabled or disabled at a global level, it is possible to
+	# include a line for only one particular virtual host. For example the
+	# following line enables the CGI configuration for this host only
+	# after it has been globally disabled with "a2disconf".
+	#Include conf-available/serve-cgi-bin.conf
+</VirtualHost>
+```
+Il faut changé la valeur `<VirtualHost *:8000>` par `<VirtualHost *:80>`
+
+
+## 4. Proposition de solution
+### Changements effectués :
+- changement de valeur dans <VirtualHost *:> ` dans le fichier `/etc/apache2/sites-available/blog-woodytoys-lab.conf`.
+- Redémarrage du service `apache2ctl restart`.
+
+```bash
+<VirtualHost *:80>
+	# The ServerName directive sets the request scheme, hostname and port that
+	# the server uses to identify itself. This is used when creating
+	# redirection URLs. In the context of virtual hosts, the ServerName
+	# specifies what hostname must appear in the request's Host: header to
+	# match this virtual host. For the default virtual host (this file) this
+	# value is not decisive as it is used as a last resort host regardless.
+	# However, you must set it for any further virtual host explicitly.
+	
+	ServerName blog.woodytoys.lab
+
+	ServerAdmin webmaster@localhost
+	DocumentRoot /var/www/html/blog/
+
+	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,
+	# error, crit, alert, emerg.
+	# It is also possible to configure the loglevel for particular
+	# modules, e.g.
+	#LogLevel info ssl:warn
+
+	ErrorLog ${APACHE_LOG_DIR}/blog/error.log
+	CustomLog ${APACHE_LOG_DIR}/blog/access.log combined
+
+	# For most configuration files from conf-available/, which are
+	# enabled or disabled at a global level, it is possible to
+	# include a line for only one particular virtual host. For example the
+	# following line enables the CGI configuration for this host only
+	# after it has been globally disabled with "a2disconf".
+	#Include conf-available/serve-cgi-bin.conf
+</VirtualHost>
+```
