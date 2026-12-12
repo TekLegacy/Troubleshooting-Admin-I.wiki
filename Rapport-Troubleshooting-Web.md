@@ -110,3 +110,54 @@ rtt min/avg/max/mdev = 0.228/0.723/1.256/0.332 ms
 - **Output obtenu :** 5 packets transmitted, 5 received, 0% packet loss, time 4059ms
 - **Déduction :** on peut constaté qu'il renvoie l'adresse IP de `www.woodytoys.lab`.
 
+
+### 2.0 : Nslookup
+
+#### Étape 1 : `nslookup www.woodytoys.lab` depuis le poste `atelier`
+- **Description :** Depuis le poste `atelier`, on exécute un `nslookup` sur `www.woodytoys.lab` afin d'interroger à nouveau le résolveur avec un sous-domaine cette fois-ci.
+- **Output attendu :** Une réponse valide avec l'adresse IP associée à `www.woodytoys.lab`.
+- **Output obtenu :**
+```bash
+root@atelier:/# nslookup www.woodytoys.lab
+Server:		192.168.0.2
+Address:	192.168.0.2#53
+
+Non-authoritative answer:
+Name:	www.woodytoys.lab
+Address: 192.168.0.4
+
+```
+
+- **Wireshark : Analyse détaillée de la capture (uniquement les trames n° 1 et 2)**
+  - **Trame n° 1 :** Le poste `direction` (192.168.0.10) envoie une requête DNS `Standard query` de type `A` au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
+  - **Trame n° 2 :** Le résolveur répond avec le code d'erreur `No such name`.
+
+<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
+
+- **Déduction :** Le résolveur écoute bien sur le port `53` (confirmé par `nslookup` et la capture Wireshark), mais il indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name`.
+
+
+
+#### Étape 2 : `nslookup blog.woodytoys.lab` depuis le poste `atelier`
+- **Description :** Depuis le poste `atelier`, on exécute un `nslookup` sur `blog.woodytoys.lab`.
+- **Output attendu :** Une réponse valide avec l'adresse IP associée à `blog.woodytoys.lab`.
+- **Output obtenu :**
+```bash
+root@atelier:/# nslookup blog.woodytoys.lab
+Server:		192.168.0.2
+Address:	192.168.0.2#53
+
+Non-authoritative answer:
+blog.woodytoys.lab	canonical name = www.woodytoys.lab.
+Name:	www.woodytoys.lab
+Address: 192.168.0.4
+
+```
+
+- **Wireshark : Analyse détaillée de la capture (uniquement les trames n° 1 et 2)**
+  - **Trame n° 1 :** Le poste `direction` (192.168.0.10) envoie une requête DNS `Standard query` de type `A` au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
+  - **Trame n° 2 :** Le résolveur répond avec le code d'erreur `No such name`.
+
+<img width="1841" height="150" alt="Capture d&#39;écran 2026-11-25 215806" src="https://github.com/user-attachments/assets/0bff475f-bf7d-4c0f-a65b-e322ebed24d5" />
+
+- **Déduction :** Le résolveur écoute bien sur le port `53` (confirmé par `nslookup` et la capture Wireshark), mais il indique que le nom `www.woodytoys.lab` n'existe pas avec l'erreur `No such name`.
