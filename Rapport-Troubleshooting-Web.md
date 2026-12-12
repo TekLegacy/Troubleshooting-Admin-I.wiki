@@ -129,7 +129,7 @@ Address: 192.168.0.4
 ```
 
 - **Wireshark : Analyse détaillée de la capture (uniquement les trames n° 1 et 2)**
-  - **Trame n° 1 :** Le poste `atelier` (192.168.0.10) envoie une requête DNS ` au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
+  - **Trame n° 1 :** Le poste `atelier` (192.168.0.10) envoie une requête DNS au résolveur (192.168.0.2) pour résoudre le nom `www.woodytoys.lab`.
   - **Trame n° 2 :** Le résolveur répond positivement avec l'adresse IP 192.168.0.4 associée à `www.woodytoys.lab`.
   - **Trame n° 3 :** Automatiquement après la résolution IPv4, le poste `atelier` envoie une seconde requête pour vérifier s'il existe une adresse IPv6 pour `www.woodytoys.lab`.
   - **Trame n° 4 :** Le résolveur répond qu'aucune adresse IPv6 n'a été trouvée, mais il retourne l'enregistrement d'autorité SOA (`soa.woodytoys.lab`).
