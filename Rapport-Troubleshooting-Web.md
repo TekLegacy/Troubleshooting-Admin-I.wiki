@@ -266,7 +266,7 @@ Il faut changé la valeur `<VirtualHost *:8000>` par `<VirtualHost *:80>`
 ```
 
 ## 5. Preuve de bon fonctionnement
-- **Output attendu :** Résolution de nom réussie (`www.woodytoys.lab`).
+- **Output attendu :** Résolution de nom réussie `blog.woodytoys.lab` et pas de redirection vers `www.woodytoys.lab` .
 ```bash
 root@direction:/# links http://blog.woodytoys.lab
 ```
