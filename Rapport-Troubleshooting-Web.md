@@ -1,8 +1,8 @@
 # Troubleshooting Web — Situation 1
 
 - **Auteur :** Jebbour Hatim
-- **Date :** 12/12/2026 -->
-- **Usage de l'IA :** //
+- **Date :** 12/12/2026 --> 21/12/2026
+- **Usage de l'IA :** Utilisation pour la détection des fautes d'orthographe.
 
 ## 1. Bug Report
 
