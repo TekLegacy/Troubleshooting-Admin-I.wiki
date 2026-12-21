@@ -214,7 +214,7 @@ root@www:/# tail -n 20 /var/log/apache2/blog/access.log
 ```
 - **Déduction :** Les logs des differents sites web sont rangés séparément (`www` et `blog`). 
   - Si on précise pas le numéro de port alors toutes les requêtes arrivent sur le site `www` 
-  - Le site `blog` n'est accessible uniquement en ajoutant le port `8000` en plus le nom du site.
+  - Le site `blog` n'est accessible uniquement qu'en ajoutant le port `8000` en plus du nom du site web .
 
 
 ## 3. Identification et description du problème
