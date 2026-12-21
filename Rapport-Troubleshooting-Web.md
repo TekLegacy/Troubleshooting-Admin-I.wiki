@@ -182,7 +182,42 @@ tcp6       0      0 :::8000                 :::*                    LISTEN      
 ```
 - **Déduction :** À l'instant présent, nous pouvons dire que le serveur est actif et écoute sur deux ports différents (`80 et 8000`)
 
-### 3. Identification et description du problème
+### 4.0 : Logs serveur `www`
+Pour confirmer l'origine du problème, observons les logs du serveur web `www` lors des requêtes vers `www.woodytoys.lab`, `blog.woodytoys.lab` et `blog.woodytoys.lab:8000` depuis le poste `directeur`
+
+- **Output obtenu :**
+```bash
+root@www:/# ls -la /var/log/apache2/blog 
+/var/log/apache2/blog:
+-rw-r--r-- 1 root root  143 Dec 21 16:05 access.log
+-rw-r--r-- 1 root root    0 Dec 21 16:03 error.log
+```
+
+```bash
+root@www:/# ls -la /var/log/apache2/www
+/var/log/apache2/www:
+-rw-r--r-- 1 root root  286 Dec 21 16:05 access.log
+-rw-r--r-- 1 root root    0 Dec 21 16:03 error.log
+```
+
+```bash
+root@www:/# tail -n 20 /var/log/apache2/www/access.log 
+==> /var/log/apache2/www/access.log <==
+192.168.0.11 - - [21/Dec/2026:16:05:04 +0000] "GET / HTTP/1.1" 200 323 "-" "Links (2.20.2; Linux 6.8.0-155-generic x86_64; GNU C 9.2.1; text)"
+192.168.0.11 - - [21/Dec/2026:16:05:22 +0000] "GET / HTTP/1.1" 200 323 "-" "Links (2.20.2; Linux 6.8.0-155-generic x86_64; GNU C 9.2.1; text)"
+```
+
+```bash
+root@www:/# tail -n 20 /var/log/apache2/blog/access.log
+==> /var/log/apache2/blog/access.log <==
+192.168.0.11 - - [21/Dec/2026:16:05:34 +0000] "GET / HTTP/1.1" 200 324 "-" "Links (2.20.2; Linux 6.8.0-155-generic x86_64; GNU C 9.2.1; text)"
+```
+- **Déduction :** Les logs des differents sites web sont rangés séparément (`www` et `blog`). 
+  - Si on précise pas le numéro de port alors toutes les requêtes arrivent sur le site `www` 
+  - Le site `blog` n'est accessible uniquement en ajoutant le port `8000` en plus le nom du site.
+
+
+## 3. Identification et description du problème
 
 #### Synthèse et hypothèse
 - **Indice 1 :** Le ping vers `8.8.8.8` et la résolution des noms vers `ephec.be`, `www.woodytoys.lab` et `blog.woodytoys.lab` fonctionnent
